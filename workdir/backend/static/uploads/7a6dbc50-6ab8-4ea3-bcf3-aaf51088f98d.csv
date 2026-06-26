@@ -1,0 +1,9 @@
+transaction_id,item_name,department,sales_volume,retail_price,purchase_price
+B001, 苹果(跨批次重复) , 生鲜 ,10,15.50,10.00
+B023,Normal English Item,Electronics,7,500.00,300.00
+B024,  华为 手机  , 电子 ,3,4999.00,3500.00
+B025,  only$%^&symbols  , 家居 ,4,200.00,150.00
+B026,  , 食品 ,5,30.00,20.00
+B027,   ,   ,6,50.00,40.00
+B028,正常商品,服装,100,9999.99,8000.00
+B029, 零售价低于进货价测试 ,电子,1,50.00,100.00

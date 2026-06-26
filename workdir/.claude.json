@@ -1,0 +1,10 @@
+{
+  "cachedStatsigGates": {
+    "tengu_prompt_suggestion": false
+  },
+  "firstStartTime": "2026-03-13T15:55:53.772Z",
+  "sonnet45MigrationComplete": true,
+  "opus45MigrationComplete": true,
+  "thinkingMigrationComplete": true,
+  "userID": "798daeb20d86546ca7184549d17b28a77085be558467f4a52ae491e14790a173"
+}

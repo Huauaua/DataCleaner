@@ -1,0 +1,7 @@
+transaction_id,item_name,department,sales_volume,retail_price,purchase_price
+C001,商品A,电子,0,10.00,5.0
+C002,商品B,食品,-1,20.00,10.0
+C003,商品C,服装,abc,30.00,15.0
+C005,商品E,日用品,5,0,3.0
+C006,商品F,洗护,2,50.00,60.0
+C009,商品I,电子,6,,12.0

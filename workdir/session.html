@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>批量数据处理平台 — 修复会话摘要</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #303133;
+    --sub: #606266;
+    --border: #e4e7ed;
+    --accent: #409eff;
+    --success: #67c23a;
+    --danger: #f56c6c;
+    --warning: #e6a23c;
+    --radius: 8px;
+    --shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  h1 { font-size: 28px; margin-bottom: 8px; color: #1a1a2e; }
+  .subtitle { color: var(--sub); font-size: 14px; margin-bottom: 32px; }
+
+  .card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 20px; border: 1px solid var(--border); }
+  .card h2 { font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 10px; }
+  .card h3 { font-size: 16px; margin: 16px 0 8px; color: #1a1a2e; }
+
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .tag-fix { background: #ecf5ff; color: var(--accent); }
+  .tag-feat { background: #f0f9eb; color: var(--success); }
+  .tag-arch { background: #fdf6ec; color: var(--warning); }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #fafafa; font-weight: 600; white-space: nowrap; color: var(--sub); font-size: 13px; }
+  tr:hover td { background: #f5f7fa; }
+  td:first-child { font-weight: 600; white-space: nowrap; min-width: 60px; }
+
+  .file-path { font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 13px; background: #f0f2f5; padding: 2px 8px; border-radius: 4px; }
+  pre { background: #1e1e2e; color: #cdd6f4; border-radius: var(--radius); padding: 16px 20px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 10px 0 16px; }
+  pre .hl { color: #a6e3a1; }
+  pre .hl2 { color: #f38ba8; }
+
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+  .issue-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
+  .stat-item { text-align: center; padding: 16px; background: #f5f7fa; border-radius: var(--radius); }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--sub); margin-top: 4px; }
+
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 14px; padding-left: 16px; }
+  .tl-item::before { content: ''; position: absolute; left: -21px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+  .tl-time { font-size: 12px; color: var(--sub); }
+
+  @media (max-width: 700px) {
+    .card { padding: 18px 16px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🛠 批量数据处理与可视化分析平台 — 修复会话</h1>
+<p class="subtitle">会话时间：2026-06-26 &nbsp;|&nbsp; 技术栈：Vue 3 + Element Plus + FastAPI + SQLite + Pandas</p>
+
+<!-- 概览 -->
+<div class="card">
+  <h2>📊 会话概要</h2>
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">修复问题总数</div></div>
+    <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">前端文件修改</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">后端文件修改</div></div>
+    <div class="stat-item"><div class="stat-num">~180</div><div class="stat-label">净增代码行</div></div>
+  </div>
+</div>
+
+<!-- 修复清单 -->
+<div class="card">
+  <h2>✅ 问题修复清单（9 项全部完成）</h2>
+  <table>
+    <thead><tr><th>#</th><th>问题</th><th>严重度</th><th>涉及文件</th><th>根因</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1</td><td>el-upload accept 语法错误</td><td><span class="tag tag-fix">语法</span></td>
+        <td><span class="file-path">Upload.vue</span> <span class="file-path">Compare.vue</span></td>
+        <td>:accept="'.xlsx, .xls, .csv, .txt'" → 多引号+空格</td>
+      </tr>
+      <tr>
+        <td>2</td><td>无法多文件上传</td><td><span class="tag tag-feat">功能</span></td>
+        <td><span class="file-path">Upload.vue</span> <span class="file-path">routes.py</span> <span class="file-path">models.py</span></td>
+        <td>handleExceed 提示错误 + 后端未关联任务专属文件</td>
+      </tr>
+      <tr>
+        <td>3</td><td>点击"处理"按钮无反应</td><td><span class="tag tag-fix">阻塞</span></td>
+        <td><span class="file-path">router/index.js</span> <span class="file-path">Process.vue</span></td>
+        <td>路由缺少 props:true → taskId prop 始终为 undefined</td>
+      </tr>
+      <tr>
+        <td>4</td><td>搜索和筛选无作用</td><td><span class="tag tag-fix">功能</span></td>
+        <td><span class="file-path">Tasks.vue</span> <span class="file-path">History.vue</span> <span class="file-path">routes.py</span></td>
+        <td>prefix-icon 未绑定组件；History 未传参给 API；后端 /history/ 不支持筛选</td>
+      </tr>
+      <tr>
+        <td>5</td><td>任务管理删除按钮无作用</td><td><span class="tag tag-fix">功能</span></td>
+        <td><span class="file-path">History.vue</span></td>
+        <td>deleteHistory 只弹 toast，未调用 axios.delete</td>
+      </tr>
+      <tr>
+        <td>6</td><td>添加步骤报错 __vnode null</td><td><span class="tag tag-fix">bug</span></td>
+        <td><span class="file-path">Process.vue</span></td>
+        <td>v-if="activeStepIndex!==null" 未保护 activeStep 为 null 的情况</td>
+      </tr>
+      <tr>
+        <td>7</td><td>执行处理报错/无结果</td><td><span class="tag tag-fix">阻塞</span></td>
+        <td><span class="file-path">routes.py</span> <span class="file-path">app.py</span> <span class="file-path">models.py</span> <span class="file-path">main.js</span></td>
+        <td>循环导入 + 全局 Content-Type 破坏上传 + 未按任务读取文件 + pandas API 废弃</td>
+      </tr>
+      <tr>
+        <td>8</td><td>数据对比报错/无差异</td><td><span class="tag tag-fix">阻塞</span></td>
+        <td><span class="file-path">Compare.vue</span> <span class="file-path">routes.py</span></td>
+        <td>accept 语法 + multipart header 错误 + NaN 对比逻辑缺失</td>
+      </tr>
+      <tr>
+        <td>9</td><td>首页统计数据未绑定数据库</td><td><span class="tag tag-feat">功能</span></td>
+        <td><span class="file-path">app.py</span></td>
+        <td>路由注册方式导致循环导入，API 已被正确调用但注册不稳定</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 关键代码变更 -->
+<div class="card">
+  <h2>🔑 关键代码变更</h2>
+
+  <h3>1. 路由 props 修复（问题 #3 根因）</h3>
+  <pre><span class="hl2">-</span> { path: '/process/:taskId', name: 'Process', component: () => import('../views/Process.vue') }
+<span class="hl">+</span> { path: '/process/:taskId', name: 'Process', component: () => import('../views/Process.vue'), <span class="hl">props: true</span> }</pre>
+
+  <h3>2. 解除后端循环导入</h3>
+  <pre><span class="hl2">-</span> # routes.py: from app import app  →  app.include_router(router, prefix="/api")
+<span class="hl">+</span> # app.py: from routes import router  →  app.include_router(router, prefix="/api")</pre>
+
+  <h3>3. 移除全局 Content-Type 默认值</h3>
+  <pre><span class="hl2">-</span> axios.defaults.headers.post['Content-Type'] = 'application/json'
+<span class="hl">+</span> // 让 axios 自动设置：JSON 数据→application/json, FormData→multipart/form-data</pre>
+
+  <h3>4. 后端文件关联</h3>
+  <pre><span class="hl2">-</span> # process_data: 遍历 static/uploads/ 下全部文件（无法区分任务）
+<span class="hl">+</span> # Task 模型新增 source_files JSON 列 → process_data 按 task.source_files 读取</pre>
+
+  <h3>5. Pandas 2.x 兼容</h3>
+  <pre><span class="hl2">-</span> df.applymap(lambda x: x.strip() if isinstance(x, str) else x)
+<span class="hl">+</span> for col in df.select_dtypes(include=['object']).columns:
+<span class="hl">+</span>     df[col] = df[col].map(lambda x: x.strip() if isinstance(x, str) else x)</pre>
+
+  <h3>6. 文件下载实现</h3>
+  <pre><span class="hl2">-</span> # /export/{id} 返回 JSON 元数据 → 前端只弹 toast
+<span class="hl">+</span> # /export/{id} 返回 FileResponse → 前端 fetch blob → Blob URL → click download</pre>
+</div>
+
+<!-- 修改文件清单 -->
+<div class="card">
+  <h2>📁 修改文件清单</h2>
+  <table>
+    <thead><tr><th>文件</th><th>修改类型</th><th>关键变更</th></tr></thead>
+    <tbody>
+      <tr><td class="file-path">frontend/src/router/index.js</td><td>修复</td><td>添加 props: true 使路由参数正确传递</td></tr>
+      <tr><td class="file-path">frontend/src/main.js</td><td>修复</td><td>移除全局 Content-Type 默认值</td></tr>
+      <tr><td class="file-path">frontend/src/views/Upload.vue</td><td>修复</td><td>accept 属性语法 / 移除无效 Content-Type / handleExceed 提示</td></tr>
+      <tr><td class="file-path">frontend/src/views/Process.vue</td><td>修复</td><td>v-if 守卫 / taskId 回退读取 / PlayArrow→VideoPlay / downloadResult 实现</td></tr>
+      <tr><td class="file-path">frontend/src/views/Tasks.vue</td><td>修复</td><td>prefix-icon 组件绑定</td></tr>
+      <tr><td class="file-path">frontend/src/views/Compare.vue</td><td>修复</td><td>accept 属性 ×2 / 移除无效 Content-Type</td></tr>
+      <tr><td class="file-path">frontend/src/views/History.vue</td><td>修复+增强</td><td>prefix-icon / fetchHistory 传参 / deleteHistory 调 API / downloadResult 实现</td></tr>
+      <tr><td class="file-path">backend/models.py</td><td>增强</td><td>Task 新增 source_files (JSON) 列</td></tr>
+      <tr><td class="file-path">backend/app.py</td><td>重构</td><td>注册路由 / 数据库迁移 source_files 列</td></tr>
+      <tr><td class="file-path">backend/routes.py</td><td>重构</td><td>解除循环导入 / process 读任务专属文件 / pandas 兼容 / 下载 FileResponse / history 支持筛选 / 对比 NaN 处理 / ProcessingLog 修复</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 时间线 -->
+<div class="card">
+  <h2>⏱ 会话时间线</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">Phase 1</div>
+      <strong>探索与诊断</strong> — 扫描项目结构，读取全部源文件，对照 9 个问题逐一定位根因
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Phase 2</div>
+      <strong>前端修复</strong> — accept 语法、v-if 守卫、icon 导入、prefix-icon 绑定、路由 props
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Phase 3</div>
+      <strong>后端重构</strong> — 解除循环导入、source_files 关联、pandas 兼容、下载端点、history 筛选
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Phase 4</div>
+      <strong>下载功能</strong> — 后端 FileResponse + 前端 Blob 下载流程打通
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Phase 5</div>
+      <strong>归档</strong> — 打包 workdir.tar.gz + claude_dir.tar.gz + session.html
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

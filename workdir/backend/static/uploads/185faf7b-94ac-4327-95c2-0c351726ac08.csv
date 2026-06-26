@@ -1,0 +1,16 @@
+transaction_id,item_name,department,sales_volume,retail_price,purchase_price
+T001, 苹果 iPhone 13 , 电子 ,100,5999,4500
+T002,三星电视,Electronics,0,7999,6000
+T003,  华硕 笔记本  ,  电子  ,50,6999.5,5200
+T004,  Nike Air Max , Clothing ,20,899,500
+T005,  Adidas  Ultraboost , Clothing ,-10,1299,800
+T001, 重复ID测试 , Food ,10,100,50
+, missing_id , 电子 ,5,200,150
+T008, , 家居 ,100,500,300
+T009, 华为手机 , 电子 ,  ,5999,4500
+T010, 小米手环 , 电子 ,30,0,150
+T011, 戴尔显示器 , 电子 ,15,2000,2500
+T012, abc@#$%^&*() , 电子 ,25,1500,1000
+T013, MacBook Pro , Electronics ,40,12999,9000
+T014, 苹果, Food ,60,8,3
+T015, 香蕉, 食品 ,80,5,2
